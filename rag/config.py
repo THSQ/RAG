@@ -22,6 +22,7 @@ TOP_K = int(_get("TOP_K", "3"))
 CLAUDE_MODEL = _get("CLAUDE_MODEL", "claude-opus-5-5")
 CLAUDE_MAX_TOKENS = int(_get("CLAUDE_MAX_TOKENS", "16000"))
 CLAUDE_EFFORT = _get("CLAUDE_EFFORT", "medium")
+MAX_QUESTION_CHARS = int(_get("MAX_QUESTION_CHARS", "1000"))
 
 
 def has_openai_key() -> bool:

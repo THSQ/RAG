@@ -1,5 +1,6 @@
 """Onda 4: embeddings (OpenAI) + Chroma em memória + busca semântica."""
 import chromadb
+from chromadb.config import Settings
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_openai import OpenAIEmbeddings
@@ -11,7 +12,8 @@ def build_vectorstore(chunks: list[Document]) -> Chroma:
     """Cria um Chroma efêmero (só vive enquanto o processo estiver rodando)."""
     embeddings = OpenAIEmbeddings(model=config.EMBEDDING_MODEL)
     store = Chroma(
-        client=chromadb.EphemeralClient(),
+        # In-process, sem servidor HTTP exposto; telemetria anônima desligada.
+        client=chromadb.EphemeralClient(settings=Settings(anonymized_telemetry=False)),
         collection_name=config.CHROMA_COLLECTION,
         embedding_function=embeddings,
         collection_metadata={"hnsw:space": "cosine"},

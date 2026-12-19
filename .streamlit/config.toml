@@ -1,0 +1,8 @@
+[server]
+# Só aceita conexões desta máquina: o app não tem login e cada pergunta
+# consome créditos das APIs OpenAI/Anthropic.
+address = "localhost"
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false
