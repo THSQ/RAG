@@ -166,7 +166,11 @@ with tab_retrieval:
     st.header("Augmented · busca semântica (sem IA)")
     st.caption(f"Retorna os {config.TOP_K} chunks mais similares por similaridade de cosseno.")
     with st.form("retrieval_form"):
-        query = st.text_input("Pergunta", placeholder="Ex.: Qual o índice de reajuste permitido para fornecedores?")
+        query = st.text_input(
+            "Pergunta",
+            placeholder="Ex.: Qual o índice de reajuste permitido para fornecedores?",
+            max_chars=config.MAX_QUESTION_CHARS,
+        )
         submitted = st.form_submit_button("Buscar")
     if submitted and query.strip():
         store = get_store()
@@ -189,7 +193,10 @@ with tab_chat:
             if turn.get("meta"):
                 st.caption(turn["meta"])
 
-    question = st.chat_input("Pergunte algo sobre contratos, preços, fornecedores…")
+    question = st.chat_input(
+        "Pergunte algo sobre contratos, preços, fornecedores…",
+        max_chars=config.MAX_QUESTION_CHARS,
+    )
     if question:
         with st.chat_message("user"):
             st.write(question)
